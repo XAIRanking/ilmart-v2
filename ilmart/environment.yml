@@ -1,0 +1,18 @@
+name: ilmart
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  # the modified LightGBM (4.3) does not support numpy 2
+  - numpy<2
+  - scipy
+  - scikit-learn
+  # to build the modified LightGBM (Boost is needed only by the GPU build)
+  - cmake
+  - make
+  - boost-cpp=1.82.0
+  - pip
+  # Jupyter notebooks
+  - jupyter
+  - nbclient
+  - ipykernel

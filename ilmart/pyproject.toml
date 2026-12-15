@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ilmart"
+version = "0.0.2"
+description = "A simple package used in the proof of concept of ilmart"
+readme = "README.md"
+requires-python = ">=3.11"
+# lightgbm is not listed: the modified version must be installed separately (see README)
+dependencies = [
+    # the modified LightGBM (4.3) does not support numpy 2
+    "numpy<2",
+    "scikit-learn",
+]
+authors = [
+    { name = "Alberto Veneri", email = "alberto.veneri@unive.it" },
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+# not "interpret": it upgrades numpy to 2.x. Bounded because an internal class (EBMExplanation) is used
+explain = ["interpret-core[plotly,dash,notebook]>=0.7.8,<0.8"]
+
+[project.urls]
+"Bug Tracker" = "https://github.com/veneres/ilmart/issues"
+Homepage = "https://github.com/veneres/ilmart"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ilmart"]
