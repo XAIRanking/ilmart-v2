@@ -7,6 +7,9 @@ dependencies:
   - numpy<2
   - scipy
   - scikit-learn
+  - pandas
+  - matplotlib
+  - tqdm
   # to build the modified LightGBM (Boost is needed only by the GPU build)
   - cmake
   - make
