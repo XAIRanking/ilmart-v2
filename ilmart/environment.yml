@@ -10,6 +10,9 @@ dependencies:
   - pandas
   - matplotlib
   - tqdm
+  # hyperparameter search of the benchmark, and its tests
+  - optuna
+  - pytest
   # to build the modified LightGBM (Boost is needed only by the GPU build)
   - cmake
   - make
