@@ -99,3 +99,24 @@ print(model.device)                          # the device actually used
 Do not set `device_type` in `lgbm_params`. With a CPU-only build `device="gpu"` falls back to the CPU. Differences
 between the two devices (precision, `max_bin <= 255`, choice of the GPU) are in the
 [package README](ilmart/README.md#training-on-the-gpu).
+
+## Benchmark
+[`benchmark/`](benchmark/run.py) runs a hyperparameter search of ILMART (Optuna, TPE) on MQ2007, MQ2008, MSLR-WEB10K and
+Yahoo, and stores NDCG@5/10/15, MRR and RBP@10 (p=0.8, labels divided by the maximum label) on train, valid and test for
+**every** trial. The trials are ranked by valid NDCG@10. The design is in
+[`docs/superpowers/specs/`](docs/superpowers/specs/2026-12-15-ilmart-benchmark-design.md).
+
+```bash
+python -m benchmark.run --datasets mq2008 --hours 0.1          # quick check
+python -m benchmark.run --hours 3.5 --device gpu               # all datasets, 3.5 hours each
+python -m pytest benchmark/tests                               # tests
+```
+- Data are read from `--data` (default `/Users/jacons/repository/XAIRanking/data/datasets/<dataset>/{train,valid,test}.txt`).
+- Output in `results/`: `{dataset}_gridsearch.csv` (one row per trial: parameters, metrics, number of trees, fit time,
+  device, error) and `{dataset}.db` (Optuna storage).
+- **Stop and resume:** stop with Ctrl-C and run the same command again. Finished trials and the time already spent are kept
+  (the budget is cumulative); a dataset whose budget is spent is not run again. The trial running when you stop is
+  discarded. To restart a dataset, delete its `.db` and CSV.
+- `--device gpu` aborts if LightGBM was not built with the GPU learner (it would silently use the CPU).
+- Results are explored in [`benchmark/plots.ipynb`](benchmark/plots.ipynb) (set `RESULTS` to the results folder if it is
+  not `../results`).
