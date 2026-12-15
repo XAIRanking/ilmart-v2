@@ -77,9 +77,15 @@ The `explain` extra installs `interpret-core`. Do not install the full `interpre
 
 ## Check the installation
 ```bash
-python -c "import lightgbm, ilmart; print(lightgbm.__version__)"   # 4.3.0.99
-pytest ilmart/tests                                                # needs the "explain" extra
+cd ~ && python -c "import lightgbm, ilmart; print(lightgbm.__version__)"   # 4.3.0.99; not from this folder, see below
+cd /path/to/ilmart-v2 && python ilmart/tests/test_explain.py                    # needs the "explain" extra
 ```
+
+Run the first command from another folder: from the root of this repository `import ilmart` finds the `ilmart/` folder
+and succeeds even if the package is not installed.
+
+The notebook [`example/ilmart_example.ipynb`](example/ilmart_example.ipynb) trains a model on synthetic data and shows
+the global and local explanations (it needs the `explain` extra).
 
 ## Use the CPU or the GPU
 The device is chosen when the model is created:
