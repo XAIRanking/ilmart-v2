@@ -63,7 +63,7 @@ macOS (Apple GPU): OpenCL is part of the system. On Apple GPUs the histograms of
 workgroup per feature, so apply the patch of this repository before building:
 ```bash
 conda install -y llvm-openmp
-git apply /path/to/ilmart-v2/comparison/lightgbm_apple_gpu.patch
+git apply /path/to/ilmart-v2/ilmart/lightgbm_apple_gpu.patch
 CC=clang CXX=clang++ LDFLAGS="-Wl,-rpath,$CONDA_PREFIX/lib" CMAKE_POLICY_VERSION_MINIMUM=3.5 \
     sh ./build-python.sh install --gpu --boost-root=$CONDA_PREFIX
 ```
@@ -99,6 +99,3 @@ print(model.device)                          # the device actually used
 Do not set `device_type` in `lgbm_params`. With a CPU-only build `device="gpu"` falls back to the CPU. Differences
 between the two devices (precision, `max_bin <= 255`, choice of the GPU) are in the
 [package README](ilmart/README.md#training-on-the-gpu).
-
-`comparison/compare.py` checks that this version gives the same results as the original ilmart, on the CPU and on the
-GPU; its docstring lists the requirements.
