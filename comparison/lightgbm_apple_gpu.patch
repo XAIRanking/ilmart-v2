@@ -1,0 +1,16 @@
+diff --git a/src/treelearner/gpu_tree_learner.cpp b/src/treelearner/gpu_tree_learner.cpp
+index 7c6c811c..1c968b1a 100644
+--- a/src/treelearner/gpu_tree_learner.cpp
++++ b/src/treelearner/gpu_tree_learner.cpp
+@@ -99,6 +99,11 @@ err:
+ #endif
+ 
+ int GPUTreeLearner::GetNumWorkgroupsPerFeature(data_size_t leaf_num_data) {
++#ifdef __APPLE__
++  // With more workgroups per feature, the last one sums the sub-histograms written by the others. OpenCL 1.2 does not
++  // guarantee that they are visible to it, and on Apple GPUs the histograms are wrong: use one workgroup per feature.
++  return 0;
++#endif
+   // we roughly want 256 workgroups per device, and we have num_dense_feature4_ feature tuples.
+   // also guarantee that there are at least 2K examples per workgroup
+   double x = 256.0 / num_dense_feature4_;
