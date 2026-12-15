@@ -1,2 +1,4 @@
 .idea/
 __pycache__/
+.superpowers/
+.DS_Store
