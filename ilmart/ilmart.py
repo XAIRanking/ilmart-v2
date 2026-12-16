@@ -1,6 +1,6 @@
 """
 ILMART: LambdaMART constrained to learn main effects first and then a limited number of pairwise interactions.
-Requires the modified version of LightGBM (see the README).
+Requires the modified version of LightGBM 4.3 (lightgbm_apple_gpu.patch adds the Apple GPU fix).
 """
 from __future__ import annotations
 

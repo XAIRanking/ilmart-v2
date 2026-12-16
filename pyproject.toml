@@ -6,9 +6,8 @@ build-backend = "hatchling.build"
 name = "ilmart"
 version = "0.0.2"
 description = "A simple package used in the proof of concept of ilmart"
-readme = "README.md"
 requires-python = ">=3.11"
-# lightgbm is not listed: the modified version must be installed separately (see README)
+# lightgbm is not listed: the modified version must be installed separately (lightgbm_apple_gpu.patch: Apple GPU fix)
 dependencies = [
     # the modified LightGBM (4.3) does not support numpy 2
     "numpy<2",
@@ -33,4 +32,4 @@ explain = ["interpret-core[plotly,dash,notebook]>=0.7.8,<0.8"]
 Homepage = "https://github.com/veneres/ilmart"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/ilmart"]
+packages = ["ilmart"]
