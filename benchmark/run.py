@@ -3,7 +3,7 @@ Hyperparameter search of ILMART on the LTR datasets, one resumable Optuna study 
 
     python -m benchmark.run --datasets mq2008 yahoo --hours 3.5 --device gpu
 
-Trials are stored in results/{key}.db; the CSV results/{key}_gridsearch.csv is written when the time budget of the
+Trials are stored in RESULTS/{key}.db (../data/beachmark_results/query-split/ilmart-v2); the CSV {key}_gridsearch.csv is written when the time budget of the
 dataset is spent. Run the same command again to resume; delete the .db and the CSV to restart a dataset.
 """
 from __future__ import annotations
@@ -22,7 +22,8 @@ from ilmart.dataset import Dataset
 from . import search
 
 DATASETS = {"mq2007": "MQ2007", "mq2008": "MQ2008", "web10k": "MSLR-WEB10K", "yahoo": "Yahoo"}
-DEFAULT_DATA = Path("/Users/jacons/repository/XAIRanking/data/datasets")
+DEFAULT_DATA = Path(__file__).resolve().parents[2] / "data" / "datasets"
+RESULTS = Path(__file__).resolve().parents[2] / "data" / "beachmark_results" / "query-split" / "ilmart-v2"
 PARAMS = ["n_main_effects", "num_interactions", "main_strategy", "inter_strategy", "learning_rate", "num_leaves",
           "min_data_in_leaf", "lambda_l2", "feature_fraction", "max_bin"]
 METRICS = [f"{s}_{m}" for s in ("train", "valid", "test") for m in ("ndcg5", "ndcg10", "ndcg15", "mrr", "rbp10")]
@@ -115,7 +116,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--hours", type=float, default=3.5, help="time budget of each dataset (default 3.5)")
     ap.add_argument("--device", choices=["gpu", "cpu"], default="gpu")
     ap.add_argument("--data", type=Path, default=DEFAULT_DATA)
-    ap.add_argument("--results", type=Path, default=Path("results"))
+    ap.add_argument("--results", type=Path, default=RESULTS)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
